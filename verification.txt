@@ -1,0 +1,79 @@
+Verification of sidi
+Local run, 2026-12-27 UTC
+
+The repository's verify.sh was run with prebuilt upstream dependencies,
+a fresh directory for all new modules, one thread, warnings treated as
+errors, and both optional replay stages enabled.
+
+SKIP_UPSTREAM=1 LEAN4LEAN_DIR="$PWD/lean4lean" EXPORT=1 \
+  bash verify.sh "$PWD/ffc"
+
+Lean4Lean source d0d21c1f65677ea6b6cbf302e3c5f4b5d55c1436
+The pinned upstream version, axiom reports and selected
+replay messages follow. Temporary paths and per-declaration replay traces
+are omitted. Export hashes identify this run and need not be reproducible
+across builds. Counts include all transitive dependencies of the exports.
+
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+e3ceb261e812ff45476a98b22f43a03b3da0fcac1ab6f5f35e3df7788057baf8  Alternating.lean
+cf72d428fef1cc375135278aa1e7ec702b6e88a24aa375ad7e6511a63beaa048  Differences.lean
+aabd318ee43a6a20f8ca46ecb0a1f5d09871746f4fba2a54458896946bae9aeb  Crossings.lean
+4991b440804279951de246f6973578e272b60ab4891493cb1c8158b7fe278940  RealCount.lean
+'BinomialPowers.schubr' depends on axioms: [propext, Classical.choice, Quot.sound]
+21eed6db921122743544c8fbc3ad1937fb0f11006b1504e17c14acd04c9b7e76  Homogeneous.lean
+b4147bed7b33a94cca327f5d23f76042124ba63fce68062b66fc7696050f73cf  Jalowy.lean
+'BinomialPowers.shifted_powers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.jalowy_kabluchko_marynych' depends on axioms: [propext, Classical.choice, Quot.sound]
+e3d1a27848e0d4b9649409996a847eba10db012e499a8a3c6247278dc465cb2c  Bernstein.lean
+b52227618e62641cc1add136481a54ddb23f45d6696c88385e1b1eb5e1ad2d90  Laplace.lean
+941d399f969a27f415e8e95d40ca512003ba5734b8d5ceb56a3bdf84be46e68c  ExactCount.lean
+'BinomialPowers.negative_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.fractional_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BinomialPowers.schubr_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+33febbda6d79f28e0dd4131b1b8f15c8371eef03f27d6364e0ed8b015018ae80  Statements.lean
+'BinomialPowers.alternating_binomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+Clean elaboration complete.
+
+replaying Alternating
+replaying Differences
+replaying Crossings
+replaying RealCount
+replaying Homogeneous
+replaying Jalowy
+replaying Bernstein
+replaying Laplace
+replaying ExactCount
+replaying Statements
+acbcb1573597b5b14adcd1c61ac77f7e58dde750de5a684768b426260f1509fb  lean4lean (executable)
+replaying Alternating
+checked 38 declarations
+replaying Differences
+checked 10 declarations
+replaying Crossings
+checked 39 declarations
+replaying RealCount
+checked 14 declarations
+replaying Homogeneous
+checked 25 declarations
+replaying Jalowy
+checked 18 declarations
+replaying Bernstein
+checked 15 declarations
+replaying Laplace
+checked 12 declarations
+replaying ExactCount
+checked 18 declarations
+replaying Statements
+checked 9 declarations
+Exporting BinomialPowers.J_sum BinomialPowers.shifted_powers BinomialPowers.jalowy_kabluchko_marynych BinomialPowers.int_splits BinomialPowers.negative_count BinomialPowers.fractional_count BinomialPowers.realCount_deficit BinomialPowers.schubr_iff BinomialPowers.alternating_binomial
+  5362156 289755011 hh.ndjson
+200ce50789b2a12c96ffebe17bed1ce16814a1ff4790bb0281abb0175c5ef914  hh.ndjson
+{"meta":{"exporter":{"name":"lean4export","version":"3.1.0"},"format":{"version":"3.1.0"},"lean":{"githash":"611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9","version":"4.36.0"}}}
+Lean default kernel accepts the solution
+nanoda_bin 0.4.17
+axiom propext {a b : Prop} : Iff a b → Eq a b
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+Checked 46968 declarations with no errors
+Full proof closure accepted by both checkers.

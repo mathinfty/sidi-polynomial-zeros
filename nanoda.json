@@ -1,0 +1,25 @@
+{
+  "export_file_path": "hh.ndjson",
+  "use_stdin": false,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "BinomialPowers.J_sum",
+    "BinomialPowers.shifted_powers",
+    "BinomialPowers.jalowy_kabluchko_marynych",
+    "BinomialPowers.int_splits",
+    "BinomialPowers.negative_count",
+    "BinomialPowers.fractional_count",
+    "BinomialPowers.realCount_deficit",
+    "BinomialPowers.schubr_iff",
+    "BinomialPowers.alternating_binomial"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

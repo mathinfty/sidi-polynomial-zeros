@@ -1,0 +1,815 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\Disc}{\operatorname{disc}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\ff}[2]{(#1)_{\underline{#2}}}
+\setlength{\emergencystretch}{1.3em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\title{\bfseries The discriminant and zeros of Sidi polynomials\\with real exponents}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the number of nonreal zeros of the binomial polynomial
+with coefficients $\binom nk(b+k)^t$ and prove that every nonreal
+zero is simple. For $b>0$ we determine the full real zero divisor
+of its discriminant as a function of the exponent $t$.
+The simplicity proof reduces to a zero-free strip for an entire
+function obtained from a Wronskian. We count its zeros by controlling
+the argument on one horizontal line, using convolution by one-sided
+exponentials for one range of exponents and a differential recurrence
+for the other. We also obtain sharp limits for the distance from the real
+axis to the nearest nonreal discriminant zero as the shift tends to
+zero or infinity. The real-zero count combines the Sidi--Lubinsky
+moments with a finite-difference integral.
+\end{abstract}
+
+\section{Statement and context}
+
+Fix $n\ge2$ and put
+\begin{equation}\label{eq:def}
+ F_t(z)=F_{n,b,t}(z)=\sum_{k=0}^{n}\binom nk (b+k)^t z^k.
+\end{equation}
+We take either $b>0$ and $t\in\R$, or $b=0$ and $t\ge0$ with
+$0^0=1$. We write $\ff{a}{j}=\prod_{k=0}^{j-1}(a-k)$.
+Our sign convention puts the positive zeros of the alternating
+sum $P_n(x;b,t)=(-1)^nF_t(-x)$ on the negative real axis of $F_t$.
+
+\begin{theorem}\label{th:main}
+Set $m=\min(n,\max(0,\lceil t\rceil))$.
+There are exactly $m$ zeros in $(-1,0]$, all simple.
+\begin{enumerate}
+\item At integers $0\le t<n$, the remaining $n-t$ zeros coincide at $-1$.
+\item At every other admissible exponent there are
+$(n-m)\bmod 2$ zeros in $(-\infty,-1)$ and exactly
+$2\lfloor(n-m)/2\rfloor$ nonreal zeros. All zeros are simple.
+\end{enumerate}
+In particular the set of exponents giving only real zeros is
+$\mathbb Z_{\ge0}\cup[n-2,\infty)$ for every fixed $b\ge0$.
+\end{theorem}
+
+\begin{theorem}\label{th:disc}
+For $b>0$, the ordinary discriminant $D_n(b,t)=\Disc_z F_{n,b,t}$
+has a factorization
+\[
+ D_n(b,t)=R_n(b,t)\prod_{j=0}^{n-2}(t-j)^{n-1-j}
+\]
+where $R_n(b,\cdot)$ is entire and strictly positive on the whole
+real line. For $b=0$ the analytic continuation from $t>0$ has
+the same property with the product beginning at $j=1$.
+\end{theorem}
+
+\paragraph{What was previously known.}
+For $b>0$, $x>0$, the function $D_{n,b,t}(x)$ in the notation of
+Sidi and Lubinsky \cite[(1.5)]{SL} is $x^{b-1}F_t(-x)$.
+They proved the count, simplicity and an interlacing result
+on $0<x<1$ for $t>-1$ \cite[Thm.~2.2]{SL}, crediting the
+integral case to Sidi \cite{Sidi}. In particular $t>n-2$ already
+gives at least $n-1$ real zeros, which forces all zeros to be
+real by conjugation. The endpoint follows from the integral case.
+The zero shift follows by continuity or degree reduction.
+
+Jalowy, Kabluchko and Marynych \cite[Rem.~5.10]{JKM} asked for
+real-rootedness at $t\ge n$. Schubr proposed $n-2$ as the threshold
+\cite[Conj.~5]{Sch1} and studied the cubic and quartic cases and
+the large-shift limit \cite{Sch2}. Thus the sufficient condition
+in these questions already follows from the 1983 theorem, including
+reflected shifts by coefficient reversal. The issues addressed here
+are the exact number of roots \emph{outside} the original interval,
+the exclusion of nonreal collisions, and the resulting discriminant
+formula. The latter exclusion is essential once two or more nonreal
+pairs are possible.
+
+\section{Counting all the real roots}\label{sec:real}
+
+We prove the real-zero claims of Theorem~\ref{th:main}.
+The first step is the moment argument of \cite{SL}.
+Suppose \(b>0\). For \(0\le j<m\), the gamma integral gives
+\[
+ \int_0^\infty v^{t-m+j} e^{-bv} F_t(-e^{-v})\,dv
+ =\Gamma(t-m+j+1)
+ \sum_{k=0}^n(-1)^k\binom nk(b+k)^{m-j-1}=0 ,
+\]
+because \(t-m>-1\) if \(m>0\) and \(0\le m-j-1<n\).
+Consequently \(F_t(-e^{-v})\) changes sign at least \(m\) times
+on \(v>0\). Otherwise a polynomial of degree \(<m\) with a simple
+zero at each sign change would make the weighted integral of the
+product nonzero. This suffices if \(m=n\).
+
+Write \(f(x)=x^t\) and \(\Delta f(x)=f(x+1)-f(x)\).
+Binomial inversion gives
+\[
+ F_t(z)=\sum_{j=0}^n\binom nj\Delta^j f(b)\,z^j(1+z)^{n-j}.
+\]
+For \(t\) an integer in \([0,n-1]\), the last nonzero term has
+\(j=t\), giving the asserted multiplicity at \(-1\) and exhausting
+the degree. In the remaining cases \(m<n\), \(j\ge m\) implies
+\(j>t\), and
+\begin{equation}\label{eq:wal-diff}
+ \Delta^j f(b)=\frac{(-1)^j}{\Gamma(-t)}
+ \int_0^\infty e^{-bs}(1-e^{-s})^j s^{-t-1}\,ds .
+\end{equation}
+Indeed, integrate \(f^{(j)}(b+v_1+\cdots+v_j)\) over the unit
+\(j\)-cube and apply the gamma integral to the power \(t-j\).
+This includes \(j=0\) for \(t<0\).
+
+The polynomial \(P(u)=(1-u)^nF_t(u/(1-u))\) has degree \(n\)
+and \(P(1)=(b+n)^t\ne0\), so the substitution preserves the
+real-root count with multiplicity. Now
+\[
+ P^{(m)}(u)=
+ \frac{(-1)^m(n)_{\underline m}}{\Gamma(-t)}
+ \int_0^\infty e^{-bs}(1-e^{-s})^m
+ [1-u(1-e^{-s})]^{n-m}s^{-t-1}\,ds .
+\]
+The integral is strictly positive for even \(n-m\).
+For odd \(n-m\) it has odd degree and strictly negative derivative
+at every real \(u\), so has one simple real zero.
+Rolle's theorem with multiplicities gives at most
+\(m+((n-m)\bmod 2)\) real roots.
+If \(n-m\) is odd there is a root in \((-\infty,-1)\), since
+\(\operatorname{sgn} F_t(-1)=(-1)^m\) by~\eqref{eq:wal-diff}.
+This attains the upper bound by distinct roots.
+
+For \(b=0,\ t>0\) use \(F_{n,0,t}=nzF_{n-1,1,t-1}\).
+The lower degree has count \(m-1\) in \((-1,0]\) and nonzero
+constant coefficient. The degree-one case follows directly.
+At \(b=t=0\) we have \(F_t=(1+z)^n\).
+
+
+In the reflected convention with coefficients $\binom nk|b+k|^t$
+for $b\le-n$, the polynomial equals $z^n F_{n,-n-b,t}(1/z)$.
+For $b=-n$ and $t>0$ the degree drops by one, since the original
+zero at $0$ was simple. Nonreal zeros are preserved with multiplicity.
+In the notation of \cite[\S7(3)--(4)]{Sch2}, one can take $B_0=0$
+for $t>n-2$. For nonintegral $t\in(n-k-1,n-k)$ with $k\ge0$
+integral the number of nonreal zeros is $2\lfloor\min(k,n)/2\rfloor$.
+In particular $n-3<t<n-2$ gives one nonreal pair whenever the
+polynomial is defined. This proves the negative part of
+\cite[Conj.~1]{Sch2} as well.
+
+\section{An entire function from a Wronskian}\label{sec:strip}
+
+We now treat the possibility of a collision off the real line.
+For the next two sections take $b>0$. Write
+\[
+ r=t+1,\qquad \lambda_j=b+j,\quad c_j=(-1)^j\binom nj,\qquad
+ p(u)=\sum_{j=0}^n c_j e^{-\lambda_j u}=e^{-bu}(1-e^{-u})^n.
+\]
+In the upper half-plane $\HH$, form the functions
+\begin{align*}
+ H(z)&=e^{-bz}F_t(-e^{-z})
+     =\sum_{j=0}^n c_j\lambda_j^{r-1}e^{-\lambda_j z},\\
+ G(z)&=\int_0^\infty p(u)(u-z)^{-r}\,du,\qquad
+ W(z)=H(z)G'(z)-H'(z)G(z).
+\end{align*}
+Use $-\pi<\arg(u-z)<0$, also for $u=0$.
+These formulas extend across the negative real axis, with positive
+real bases there. All differentiations in $\HH$ are justified by
+exponential decay and separation from the integration ray on compact sets.
+
+\begin{theorem}\label{th:strip}
+For every real $r$, the function
+\[
+                    T(z)=(-z)^{r-n}W(z)
+\]
+extends to a real entire function of $z$ with no zeros in
+$|\im z|\le\pi$.
+\end{theorem}
+
+This is stronger than needed for Theorem~\ref{th:main}. The map
+$z\mapsto -e^{-z}$ sends $0<\im z<\pi$ conformally onto $\HH$.
+A multiple zero of $F_t$ in $\HH$ would give $H=H'=0$ and hence
+$W=0$ inside this strip. Conjugation handles the lower half-plane.
+The reduction at $b=0$ from Section~\ref{sec:real} preserves
+simplicity away from $0$ and introduces just one simple root there
+for $t>0$.
+
+\begin{lemma}\label{lem:entire}
+The function $U(z)=(-z)^{r-1}W(z)$ has the entire representation
+\begin{equation}\label{eq:pair}
+ \sum_{0\le i<j\le n} c_i c_j(\lambda_j-\lambda_i)
+ (\lambda_i\lambda_j)^{r-1}
+ \int_{\lambda_i}^{\lambda_j}
+ e^{-(\lambda_i+\lambda_j-v)z}\,v^{-r}\,dv .
+\end{equation}
+Its first $n-1$ Taylor coefficients vanish. In particular $T$ is
+real entire for every real $r$.
+\end{lemma}
+\begin{proof}
+For $z<0$ put $g_j(z)=\int_0^\infty e^{-\lambda_j u}(u-z)^{-r}\,du$.
+Integration by parts gives
+$g_j'=-\lambda_j g_j+(-z)^{-r}$. The last term cancels in
+$G'=\sum c_jg_j'$ since $\sum c_j=0$. Thus
+\[
+ W=\sum_{i,j}c_i c_j(\lambda_i-\lambda_j)
+                \lambda_i^{r-1} e^{-\lambda_i z} g_j(z).
+\]
+Substitute
+\[
+ g_j(z)=e^{-\lambda_j z}\lambda_j^{r-1}
+         \int_{-\lambda_j z}^\infty e^{-w}w^{-r}\,dw .
+\]
+Pairing $(i,j)$ with $(j,i)$ leaves a finite integral. The change
+$w=(-z)v$ gives \eqref{eq:pair}, first for $z<0$ and hence in $\HH$.
+
+The right side of \eqref{eq:pair} is entire in both $z$ and $r$.
+For real $r>n+1$ and $h\downarrow0$ we have
+$G(-h)=O(h^{n+1-r})$ and $G'(-h)=O(h^{n-r})$, by $0\le p(u)\le u^n$
+and the substitution $u=hv$. Since $H$ and $H'$ are bounded near zero,
+$U(-h)=O(h^{n-1})$. Each Taylor coefficient of index $0,\ldots,n-2$
+therefore vanishes identically in $r$ by the identity theorem.
+Division by $(-z)^{n-1}$ gives the assertion about $T$.
+\end{proof}
+
+\paragraph{A positive representation.}
+Here is a second proof of the continuation of $T$. It determines
+the sign of $T$ on the real line and gives a region of nonvanishing
+even for complex exponents.
+
+\begin{proposition}
+Temporarily allow arbitrary positive nodes $\lambda_0<\cdots<\lambda_n$, $n\ge1$.
+Put
+\[
+ c_j=\frac{n!}{\prod_{k\ne j}(\lambda_k-\lambda_j)},\qquad
+ p(u)=\sum_j c_j e^{-\lambda_j u},\quad
+ H(z)=\sum_j c_j\lambda_j^{r-1}e^{-\lambda_j z},
+\]
+and let
+\[
+ G(z)=\int_0^\infty p(u)(u-z)^{-r}\,du,\qquad
+ W=HG'-H'G,\qquad T=(-z)^{r-n} W
+\]
+initially off $[0,\infty)$, with principal powers.
+Write $\Sigma_n=\{q_j\ge0,\ \sum_{j=0}^n q_j=1\}$ with
+$dq=dq_1\cdots dq_n$ of mass $1/n!$.
+Then $T$ is jointly entire in $(z,r)$ and
+\begin{equation}\label{eq:simplex}
+ \boxed{\quad
+ (-1)^n T(z)=
+ \frac{(n!)^2}{\prod_j\lambda_j}
+ \int_{\Sigma_n}
+     e^{-z\sum_jq_j\lambda_j}
+     \left(\sum_j\frac{q_j}{\lambda_j}\right)^{-r}dq .
+ \quad}
+\end{equation}
+
+\end{proposition}
+
+\begin{proof}
+Take $z=-h<0$ and $r>0$ first. Put $P=\prod_j\lambda_j$.
+By partial fractions,
+$\sum_j c_j/(x+\lambda_j)=n!/\prod_j(x+\lambda_j)$.
+The gamma integral therefore gives
+\begin{equation}\label{eq:slap}
+ (G(-h),G'(-h))
+  =\frac{n!}{\Gamma(r)}
+   \int_0^\infty \frac{x^{r-1}e^{-hx}(1,x)}
+                          {\prod_j(x+\lambda_j)}\,dx .
+\end{equation}
+On the right side of \eqref{eq:simplex} use the same gamma integral
+with variable $u$ for the power $-r$. For fixed $u\ge0$ evaluate
+the simplex integral by
+\[
+ \int_{\Sigma_n}e^{\sum_j a_j q_j}dq
+    =\sum_i\frac{e^{a_i}}{\prod_{j\ne i}(a_i-a_j)},
+ \qquad a_i=h\lambda_i-u/\lambda_i .
+\]
+This elementary divided-difference identity follows by induction,
+integrating first in $q_n$ with $q_0+q_n$ fixed.
+All nodes $a_i$ are distinct since
+$a_i-a_j=(\lambda_i-\lambda_j)(h+u/(\lambda_i\lambda_j))$.
+
+In the $i$th summand separately substitute $u=h\lambda_i x$.
+Then
+\[
+ \prod_{j\ne i}(a_i-a_j)
+  =\frac{(-1)^n n!}{c_i}\frac{h^n\lambda_i}{P}
+     \frac{\prod_j(x+\lambda_j)}{x+\lambda_i}.
+\]
+Consequently the right side of \eqref{eq:simplex} equals
+\[
+ \frac{(-1)^n h^{r-n} n!}{\Gamma(r)}
+ \int_0^\infty
+  \frac{x^{r-1}e^{-hx}
+    \sum_i c_i\lambda_i^{r-1}e^{h\lambda_i}(x+\lambda_i)}
+        {\prod_j(x+\lambda_j)}\,dx
+   =(-1)^n h^{r-n}W(-h)
+\]
+by \eqref{eq:slap}. All integrals here are absolutely convergent.
+Both sides are holomorphic off the cut in $z$ and entire in $r$.
+The identity theorem gives \eqref{eq:simplex}, whose right side is
+jointly entire by compactness and positivity of the two linear forms.
+\end{proof}
+
+\begin{corollary}
+For real $r$, $(-1)^n T$ is strictly completely monotone in $z$
+on the real line. For $n\ge2$ the logarithm of $(-1)^n T$ is strictly convex in
+the two real variables $(z,r)$, with positive definite Hessian.
+For complex $z,r$ a sufficient condition for $T(z)\ne0$ is
+\[
+   (\lambda_n-\lambda_0)|\im z|+
+      \log(\lambda_n/\lambda_0)|\im r|\le\pi .
+\]
+\end{corollary}
+\begin{proof}
+The derivative signs follow under the integral. The Hessian of
+the logarithm is the covariance matrix of the two variables
+$\sum q_j\lambda_j$ and $\log(\sum q_j/\lambda_j)$ for the
+tilted probability measure. For $n\ge2$ its support has interior,
+since any three of the points $(\lambda_j,1/\lambda_j)$ are
+noncollinear before taking the logarithm. The sector condition
+puts the integrands in a rotated closed half-plane, with the
+interior of the simplex contributing strictly inside after rotation.
+\end{proof}
+
+We return to $\lambda_j=b+j$ and real $r$. To reach the full
+strip in Theorem~\ref{th:strip} we will use a contour argument.
+
+\paragraph{Asymptotics.}
+Put $c=\int_0^\infty p(u)\,du>0$.
+Uniformly as \(|z|\to\infty\) in the upper half-plane,
+\[
+  G(z)=c(-z)^{-r}(1+O(|z|^{-1})),\qquad G'(z)/G(z)=O(|z|^{-1}).
+\]
+Indeed deform the path to the segment \([0,-i]\) followed by
+\(-i+[0,\infty)\). The kernel is analytic in the region traversed,
+and \(\int p=c\) is unchanged. On \(|u|\le |z|/2\) expand to
+relative error \(O(|u|/|z|)\). The remaining tail is exponentially
+small up to polynomial factors since \(|u-z|\ge1\) there.
+For $G'$ the differentiated kernel is $r(u-z)^{-r-1}$,
+so the same estimate with exponent $r+1$ applies. On the short
+part of the path the logarithms are compatible with the expansion
+because both $u-z$ and $-z$ have negative imaginary part and
+$1-u/z$ lies in the right half-plane.
+
+\paragraph{Counting zeros in a strip.}
+On \(z=x+i\pi\) let
+\[
+ A(x)=e^{ib\pi}H(x+i\pi)
+   =\sum_{k=0}^n\binom nk(b+k)^t e^{-(b+k)x}>0,\quad
+ \beta=-A'/A\in[b,b+n],\quad Z=G'+\beta G .
+\]
+Here \(G,G'\) in \(Z\) are evaluated at \(x+i\pi\).
+We have \(W=HZ\) on this line.
+On the right and left ends of the closed symmetric strip
+\(|\operatorname{Im}z|\le\pi\) we have
+\[
+ T(z)=c\,a\,\lambda\,e^{-\lambda z}(-z)^{-n}(1+o(1)),
+\]
+where \((a,\lambda)=(b^t,b)\) on the right and
+\((a,\lambda)=((-1)^n(b+n)^t,b+n)\) on the left.
+This follows from the extreme terms of \(H,H'\) in the upper half
+of the strip and reflection in the lower half. Thus there are only
+finitely many zeros in the closed strip.
+
+Let \(L\) count the zeros of \(T\) in the open symmetric strip,
+with multiplicity. Let \(\Delta\) be the argument change of \(Z\)
+from left to right, with downward semicircular detours at its zeros.
+Equivalently, insert an \emph{upward} jump of \(\ell\pi\) in the
+argument at each zero of order \(\ell\). Indeed \(Z=W/H\) extends
+holomorphically near each point of this line and a lower semicircle
+traversed left to right has argument change \(+\pi\) about its centre.
+The left-to-right change for \(T\) above is
+\(\Delta+(n-r)\pi\), since the phase of \(H\) is constant and
+\(\arg(-x-i\pi)\) decreases from \(0\) to \(-\pi\).
+On the positively oriented rectangle the two horizontal sides
+therefore contribute \(-2[\Delta+(n-r)\pi]\) in the limit, by
+reflection. Use the reflected detours below. The two vertical sides
+contribute \(2(b+n)\pi-2b\pi\). The argument principle gives
+\begin{equation}\label{eq:short-winding}
+             2\pi L=2n\pi-2[\Delta+(n-r)\pi],
+             \qquad \Delta=(r-L)\pi .
+\end{equation}
+
+\section{Argument variation on the upper edge}
+
+It remains to determine $\Delta$. We treat positive and negative
+$r$ separately because $G$ itself can have upper-half-plane zeros
+when $r<0$.
+
+\begin{lemma}\label{phase}
+For $r>0$, $G$ never vanishes in $\HH$ and $\im(G'/G)>0$ there.
+Its argument increases by $r\pi$ along every horizontal line.
+\end{lemma}
+\begin{proof}
+First choose a height $h>0$ such that the line misses all zeros
+of $G$. The excluded heights form at most a countable set.
+The extension of $p|_{(0,\infty)}$ by zero is $n!$ times the
+convolution of the one-sided exponentials with rates $b,\ldots,b+n$.
+Indeed the beta integral gives
+$\int_0^\infty e^{-su}p(u)\,du=n!/\prod_{j=0}^n(s+b+j)$ for $s\ge0$.
+Each factor acts by
+\[
+       f\ \longmapsto\ e^{-\lambda x}\int_{-\infty}^x
+                       e^{\lambda v}f(v)\,dv
+\]
+and cannot increase the number of sign changes. Alternating nonzero output values force those
+same successive signs of the input on successive integration
+intervals, beginning at $-\infty$.
+
+Thus for every angle $\phi$,
+$\im(e^{i\phi}G(x+ih))$ has at most as many sign changes as
+$\im(e^{i\phi}(-x-ih)^{-r})$, where the phase of the complex input runs from $\phi$
+to $\phi+r\pi$. Write $\theta$ for a continuous argument of
+$G(x+ih)$. Its total variation on the whole line is at most $r\pi$.
+Indeed refine any finite partition so each phase increment has
+absolute value less than $\pi$. Its absolute value is the length
+of the set of $\phi\in[0,\pi)$ for which the two consecutive
+rotated imaginary parts have opposite signs. Integrating their
+total sign-change count gives the bound
+\[
+ \sum_j |\theta(x_j)-\theta(x_{j-1})|
+ \le \int_0^\pi \#\big((\phi,\phi+r\pi)\cap\pi\mathbb Z\big)\,d\phi=r\pi .
+\]
+The original partition has no larger sum.
+
+Close a large upper semicircle based on this line.
+Its arc contributes $-r\pi+o(1)$ by the uniform estimate from Section~\ref{sec:strip}. If $N$ counts zeros above the line, the argument principle
+gives net horizontal change $r\pi+2\pi N$. The variation bound
+forces $N=0$. Equality with the variation bound
+forces a nondecreasing argument. Taking arbitrarily small admissible
+heights excludes every upper half-plane zero, so the argument works
+on every line. The harmonic function $\im(G'/G)$ is nonnegative
+and cannot be identically zero. The strong minimum principle
+gives strict positivity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:strip}]
+If $r>0$, the factor $Z/G=\beta+G'/G$ on the top edge has
+strictly positive imaginary part by Lemma~\ref{phase} and positive
+real limits at both ends. Its net change of argument is zero.
+Thus $\Delta=r\pi$ with no edge zeros, giving $L=0$ by
+\eqref{eq:short-winding}. At $r=0$ one has $Z=c\beta>0$ and the
+same conclusion.
+
+Suppose now $r=-q<0$. Write $q=m+\gamma$ with $m\ge0$ integral
+and $0<\gamma\le1$. Add subscripts $q$ to the preceding functions
+to denote $r=-q$, and set
+\[
+ A_q(x)=e^{ib\pi}H_q(x+i\pi)>0 .
+\]
+The real analytic function $v_q(x)=\im(e^{i\pi\gamma}Z_q(x))$
+has at most $m$ real zeros counted with multiplicity.
+Indeed for $q=\gamma$, integration by parts gives
+\[
+ Z_\gamma(x)=\int_0^\infty e^{-bu}(1-e^{-u})^{n-1}
+  \big[(\beta_\gamma-b)+(b+n-\beta_\gamma)e^{-u}\big]
+             (u-x-i\pi)^\gamma\,du .
+\]
+The weight is positive, and after rotation the argument of each
+integrand is in $(0,\gamma\pi)$. Thus $v_\gamma>0$.
+For each subsequent step $G_q'=-qG_{q-1}$ and $A_q'=- A_{q-1}$,
+so $\beta_q=A_{q-1}/A_q$ and
+\[
+ \left(\frac{Z_q}{\beta_q}\right)'
+    =-q\frac{A_q}{A_{q-1}}Z_{q-1}.
+\]
+Taking the rotated imaginary part and applying Rolle's theorem
+with multiplicities proves the assertion since both weights
+are positive.
+
+Let $J$ count real zeros of $Z_q$ with multiplicities.
+Off the real zeros of $v_q$ the rotated curve stays inside one
+open half-plane on each of at most $m+1$ intervals. On each
+such interval the net decrease of its argument is at most $\pi$.
+The lower semicircle around a zero of $Z_q$ of order $a$ contributes
+$+a\pi$ to the left-to-right change. At a zero of $v_q$ where
+$Z_q\ne0$ the argument continues without a jump. Therefore
+\[
+ \Delta\ \ge\ -(m+1)\pi+J\pi .
+\]
+Substitution into \eqref{eq:short-winding} gives
+$0\le L+J\le1-\gamma<1$.
+Thus $L=J=0$, which concludes the proof.
+
+\end{proof}
+
+\section{The discriminant}
+Put \(D_n(b,t)=\operatorname{disc}_z F_{n,b,t}\), with the usual
+factor \((b+n)^{(2n-2)t}\) from the leading coefficient.
+For \(b>0\) this is entire in \(t\).
+
+\begin{proof}[Proof of Theorem~\ref{th:disc}]
+By Theorem~\ref{th:main}, only the indicated zeros can occur on the
+real axis. Fix \(b>0\), \(0\le j\le n-2\), and set \(d=n-j\).
+The integral in~\eqref{eq:wal-diff} at difference order \(n\)
+has a finite positive limit at \(t=j\) by dominated convergence.
+Thus \(F_t(-1)\) has a simple zero in \(t\) there.
+Using the local scaling of \cite[Thm.~1]{Sch1}, for \(h\downarrow0\)
+\[
+ h^{-1} F_{j+h}(-1+h^{1/d}u)\longrightarrow a u^d+c_0,\qquad
+ a c_0\ne0,
+\]
+locally uniformly by Taylor expansion. The limiting roots are
+distinct. By Rouch\'e's theorem each is approached by exactly
+one rescaled root. Each squared difference from the cluster contributes
+a nonzero constant times \(h^{2/d}(1+o(1))\), and all other factors
+have finite nonzero limits. The order is therefore
+\(2\binom d2/d=d-1\). The entire quotient is positive for \(t>n-2\)
+and never vanishes on the real axis.
+For \(b=0\) the continuation is
+\(n^{2n-2}D_{n-1}(1,t-1)\) by the product formula for discriminants,
+with \(D_1=1\). At \(t=0\) this gives the nonzero discriminant of
+\((1+z)^n-1\), whereas the original polynomial is \((1+z)^n\).
+\end{proof}
+
+\paragraph{Normalization in the large-shift limit.}
+The finite-difference expansion and the unit-cube integral give
+\(\Delta^j f(b)=b^{t-j}((t)_{\underline j}+O(b^{-1}))\)
+locally uniformly in complex \(t\). Thus, as in \cite[Thm.~3]{Sch1},
+\[
+ b^{n-t}(-1)^n F_t(-1-y/b)
+ \longrightarrow \sum_{j=0}^n\binom nj(t)_{\underline j}y^{n-j}
+ = n!L_n^{(t-n)}(-y)
+\]
+coefficientwise. Taking discriminants and using the classical
+Laguerre formula \cite{DLMF} gives
+\[
+ b^{(n-1)(n-2t)}D_n(b,t)
+ \longrightarrow \prod_{\ell=1}^n\ell^\ell
+                    \prod_{j=0}^{n-2}(t-j)^{n-1-j}.
+\]
+The convergence remains locally uniform after division by the indicated
+product in $t$. Indeed on small circles about its zeros we have
+uniform convergence of the quotients, which extends across the disks
+by Theorem~\ref{th:disc} and the maximum principle.
+For \(\mathcal D_n=D_n/(n^n\prod_{k=1}^{n-1}(b+k)^{2t})\)
+the corresponding limit of \(b^{n(n-1)}\mathcal D_n\)
+has \(\prod_{\ell=1}^{n-1}\ell^\ell\) in place of the first product.
+The quartic limit \(108\,t^3(t-1)^2(t-2)\) in \cite[\S7(2)]{Sch2}
+therefore uses the normalized discriminant.
+
+\paragraph{Complex exponents.}
+For \(b>0\), each open vertical strip containing a real zero of
+\(D_n(b,\cdot)\) contains infinitely many nonreal zeros.
+Indeed \(D_n(b,t)\) is a finite sum of exponentials
+\(a_j e^{\lambda_j t}\) with real \(\lambda_j\). By compactness,
+the vectors \((e^{i k\lambda_j})_j\) at integer times \(k\)
+admit a convergent subsequence. Taking increasingly separated
+differences of these times gives \(h_\ell\to+\infty\) with
+\(D_n(b,t+ih_\ell)\to D_n(b,t)\) locally uniformly.
+Apply Rouch\'e's theorem on a small circle about the real zero
+and take a subsequence with disjoint translated disks.
+
+\section{How close can a nonreal discriminant zero come?}
+\label{sec:width}
+
+For $b>0$ define
+\[
+ \omega_n(b)=\inf\{|\im t|: D_n(b,t)=0,\ t\notin\R\}.
+\]
+The recurrence argument above shows finiteness. To state the wide-shift
+limit, use the polynomial in two variables
+\[
+ B_n(q,z)=\sum_{k=0}^n\binom nk q^{\binom k2}z^k,\qquad
+ E_n(q)=\Disc_z B_n(q,z).
+\]
+The family includes the Jensen polynomials of the deformed exponential
+\cite{WZ} and, after rescaling, the unitary Hermite polynomials of
+the Curie--Weiss model \cite{Kab}. Sokal \cite[slides 32--34]{So}
+studied $E_n$ as the binomial discriminant and recorded its factors
+at $0$ and $1$. For the distance problem we must retain all its
+other zeros. Set
+\[
+ \rho_n=\min\big(\{2\pi\}\cup
+        \{|\operatorname{Arg}q|:E_n(q)=0,\ q\notin\{0,1\}\}\big),
+\]
+using the principal argument.
+
+\begin{theorem}\label{th:width}
+For fixed $n\ge2$, the infimum is positive and attained, and
+\[
+ \lim_{b\downarrow0}\omega_n(b)\log(1/b)=2\pi,\qquad
+ \lim_{b\to\infty}\frac{\omega_n(b)}{b^2}=\rho_n>0.
+\]
+For example $\rho_2=2\pi$, $\rho_3=\pi$, and
+$\rho_4=\arccos(-1/3)$.
+\end{theorem}
+
+\begin{lemma}\label{lem:q}
+The only positive zero of $E_n$ is $q=1$, of multiplicity
+$N=n(n-1)/2$.
+\end{lemma}
+\begin{proof}
+We give an elementary verification for both directions of the heat
+parameter. For $q>1$ simplicity also follows from the theorem
+of Nishimori and Griffiths on a connected ferromagnet, as stated
+in \cite[Proposition~1]{HJN}, applied to the complete graph.
+
+For $0<q<1$ put $f_j(x)=B_j(q,-x)$. The recursion
+$f_{j+1}(x)=f_j(x)-xf_j(qx)$ shows inductively that all zeros
+$r_1<\cdots<r_j$ are positive and $r_{i+1}>r_i/q$.
+Indeed $f_{j+1}$ has sign $(-1)^i$ at both $r_i$ and $r_i/q$.
+There is one new zero in $(0,r_1)$, one in each $(r_i/q,r_{i+1})$,
+and one after $r_j/q$, proving the inductive claim from $f_1=1-x$.
+
+For $q>1$ put $\Phi_j(w)=B_j(q,q^{-(j-1)/2}w)$, a self-reciprocal
+real polynomial. We show its zeros are simple on $|w|=1$.
+Given this in degree $j$, put $R(w)=\Phi_j(q^{-1/2}w)$ and
+$R^*(w)=w^jR(1/w)$. The same recursion gives
+$\Phi_{j+1}=R+wR^*$. Every root of $R$ lies outside the unit disk,
+so $wR^*/R$ is a finite Blaschke product of degree $j+1$.
+Its argument increases strictly with positive derivative on the
+unit circle, making exactly $j+1$ turns. Indeed each factor with
+zero $a$ contributes $(1-|a|^2)/|e^{i\theta}-a|^2$ to the
+derivative. This gives the induction from $\Phi_1=1+w$.
+
+To compute the order at $1$, write $q=e^{-h^2}$ and $z=-1+hu$.
+Coefficientwise as $h\downarrow0$,
+\[
+ h^{-n}B_n(e^{-h^2},-1+hu)\longrightarrow
+ \sum_{2j\le n}\frac{n!(-1)^j u^{n-2j}}{2^j j!(n-2j)!}.
+\]
+Indeed the coefficient of $h^{2j+l}$ in
+$e^{-h^2 k(k-1)/2}(1-hu)^k$ from the two indicated orders has
+degree at most $2j+l$ in $k$, with leading coefficient
+$(-1)^{j+l}u^l/(2^j j!l!)$. The alternating binomial sum
+annihilates degrees below $n$ and sends $k^n$ to $(-1)^n n!$.
+The limit is the probabilists' Hermite polynomial with simple zeros.
+Its nonzero discriminant gives order $n(n-1)$ in $h$, hence $N$ in
+$q-1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:width}]
+We first control escape in the real direction. Write $u=\re t$.
+For $u>0$ the modulus ratios of three consecutive coefficients
+$a_k$ of $F_t$ satisfy
+\[
+ \frac{|a_{k-1}a_{k+1}|}{|a_k|^2}
+ \le \left(1-(b+k)^{-2}\right)^u .
+\]
+If all ratios are less than $1/16$ the roots are simple.
+Indeed on the circle of radius $\sqrt{|a_{k-1}/a_{k+1}|}$ the
+two neighboring terms are each smaller than one quarter of the
+$k$th term. Terms farther away are bounded in each direction by
+the continuing geometric progression, since $|a_{j-1}/a_j|$
+increases with $j$. The $k$th term dominates their sum.
+These strictly increasing radii separate all roots by
+Rouch\'e's theorem for $k=1,\ldots,n-1$.
+
+For $u<0$, take
+$z=(b/(b+n))^{t/n}w$ and divide by $b^t$. Both end coefficients
+are then $1$ and each interior coefficient has modulus
+\[
+ \binom nk\exp(u d_k),\qquad d_k=\log(b+k)-
+     (1-k/n)\log b-(k/n)\log(b+n)>0 .
+\]
+As $u\to-\infty$ this gives the simple-rooted limit $1+w^n$.
+Both arguments are uniform in $\im t$. For fixed $b>0$ the zeros
+of $D_n$ therefore lie in a vertical strip of finite width. Isolation
+and finiteness in compact sets prove positivity and attainment.
+
+For $b\to\infty$ use $t=b^2s$ and consider
+\[
+ b^{-t}F_t\big((b/(b+1))^t z\big)
+    \longrightarrow B_n(e^{-s},z)
+\]
+locally uniformly in $s$, coefficientwise. This follows by expanding
+$b^2[\log(1+k/b)-k\log(1+1/b)]\to-\binom k2$.
+The scalings do not change the discriminant zeros in $s$.
+They stay in a fixed vertical strip as $b\to\infty$, since
+$b^2d_k\to k(n-k)/2$ and
+$-b^2\log(1-(b+k)^{-2})\to1$ in the preceding bounds.
+By Lemma~\ref{lem:q} the limiting discriminant has just one real
+zero, of order $N$ at $s=0$. Every sufficiently small fixed disk
+about zero already contains $N$ real zeros with multiplicity
+for all large $b$, by Theorem~\ref{th:disc}.
+Rouch\'e's theorem thus excludes any further zeros in that disk.
+The nearest nonreal zeros of the limiting discriminant have imaginary
+part of absolute value $\rho_n$. Each attracts zeros by the same
+theorem, and compactness of the strip at bounded heights precludes
+any smaller limiting distance.
+
+For $b\downarrow0$ put $L=\log(1/b)$ and $t=s/L$.
+Locally uniformly in $s$ the unscaled polynomial tends to
+$(1+z)^n-1+e^{-s}$. Its discriminant vanishes exactly at
+$s\in2\pi i\mathbb Z$, with multiplicity $n-1$ at each point.
+The zero at $0$ is accounted for by the real collision of the same
+order. Zeros approaching $\pm2\pi i$ give the upper bound.
+Suppose that some sequence of nonreal zeros with $|\im s|$ bounded
+escapes to infinity in the real direction. Pass to subsequences.
+If $\re s\to-\infty$ then $d_k/L\to1-k/n>0$ and the normalization
+with equal end coefficients gives the impossible simple-rooted
+limit $1+w^n$. If $\re s\to+\infty$ and $u\to+\infty$ the coefficient
+ratio test above applies uniformly. Otherwise we may take
+$t\to t_0\ge0$. For $t_0=0$ the limit is $(1+z)^n-1$, again simple.
+For $t_0>0$ the discriminants converge locally uniformly near $t_0$
+to the analytic discriminant at $b=0$. All of its possible zeros
+there already occur with the same multiplicity at positive $b$,
+by Theorem~\ref{th:disc}. This excludes additional zeros by
+Rouch\'e's theorem and completes the lower bound.
+
+Finally, up to nonzero constants and powers of $q$ and $q-1$,
+the polynomials $E_n$ for $n=2,3,4$ are respectively
+$1$, $q+3$, $(q+2)^2(q^2+2q+9)$ by direct discriminant expansion.
+\end{proof}
+
+\section{Motion under a change of shift}
+
+\begin{corollary}
+At fixed real $t$ and $b>0$, the following hold.
+\begin{enumerate}
+\item The only possible common zero of $F_{n,b,t}$ and
+$F_{n,b+1,t}$ is $-1$, and it occurs exactly at the
+integers $0\le t\le n-1$.
+\item Every zero other than $-1$ varies locally real analytically in
+$b$, with nonzero derivative. As $b$ increases, the real zeros in
+$(-1,0)$ move strictly to the left and any real zero to the left of
+$-1$ moves strictly to the right.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Pascal's recursion and differentiation give
+\[
+ F_{n+1,b,t}(z)=F_{n,b,t}(z)+zF_{n,b+1,t}(z),\qquad
+ F'_{n+1,b,t}=(n+1)F_{n,b+1,t}.
+\]
+Common zeros are precisely the multiple zeros in degree $n+1$.
+For the second assertion let $w=w(b)\ne-1$ be a zero.
+It is nonzero since $b>0$, and $t\ne0$.
+By simplicity and implicit differentiation,
+\[
+        w'(b)=-\frac{tF_{n,b,t-1}(w)}{F'_{n,b,t}(w)}.
+\]
+If the numerator vanished then
+$F_{n,b,t}=(z\,d/dz+b)F_{n,b,t-1}$ would force a double zero
+of $F_{n,b,t-1}$ at $w$, contrary to Theorem~\ref{th:main}.
+At fixed $t$ the count in each real interval is constant, and
+ordering the roots defines real analytic branches on $b>0$.
+Their derivatives have constant sign. As $b\to\infty$ the
+coefficientwise limit of $b^{-t}F_t$ is $(1+z)^n$, so all the
+branches tend to $-1$. This determines the directions of motion.
+\end{proof}
+
+\paragraph{Verification and status.}
+The accompanying Lean development proves the real-rootedness
+criterion and the real-root counts with and without multiplicity
+for negative and nonintegral exponents. Its lower-bound proof
+uses differential recursions in place of the moment argument.
+The complex-analytic simplicity argument, the discriminant
+identities and the branch statements above are written proofs.
+Independent checks with rational interval endpoints are described
+in the repository. This is an AI-assisted research draft and has
+not undergone external peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Sidi}
+A. Sidi,
+Numerical quadrature and nonlinear sequence transformations.
+Unified rules for efficient computation of integrals with algebraic
+and logarithmic endpoint singularities,
+\emph{Math. Comp.} \textbf{35} (1980), 851--874.
+\bibitem{SL}
+A. Sidi and D. S. Lubinsky,
+\href{https://doi.org/10.1137/0720028}{On the zeros of some polynomials
+that arise in numerical quadrature and convergence acceleration},
+\emph{SIAM J. Numer. Anal.} \textbf{20} (1983), 400--405.
+\bibitem{JKM}
+J. Jalowy, Z. Kabluchko and A. Marynych,
+\href{https://arxiv.org/abs/2509.11248}{Zeros and exponential profiles
+of polynomials II: Examples}, arXiv:2509.11248 (2025).
+\bibitem{Sch1}
+S. Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0751/v/1}{The exponent
+threshold \(n-2\) for a family of real-rooted polynomials},
+LO-2026-0751, edition 1 (2026).
+\bibitem{Sch2}
+S. Schubr,
+\href{https://research.luminaryoddities.org/LO-2026-0758/v/3}{Real zeros
+of alternating binomial sums with real powers},
+LO-2026-0758, edition 3 (2026).
+\bibitem{WZ}
+L. Wang and C. Zhang,
+\href{https://arxiv.org/abs/1709.04357}{Zeros of the deformed exponential function},
+arXiv:1709.04357 (2017).
+\bibitem{Kab}
+Z. Kabluchko,
+\href{https://doi.org/10.5802/ahl.227}{Lee--Yang zeroes of the Curie--Weiss
+ferromagnet, unitary Hermite polynomials, and the backward heat flow},
+\emph{Ann. Henri Lebesgue} \textbf{8} (2025).
+\bibitem{So} A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}
+{Coefficientwise total positivity (via continued fractions)
+for some Hankel matrices of combinatorial polynomials},
+S\'eminaire de combinatoire Philippe Flajolet (2014).
+\bibitem{HJN} Q. Hou, J. Jiang and C. M. Newman,
+\href{https://arxiv.org/abs/2208.00917}{Motion of Lee--Yang zeros},
+arXiv:2208.00917 (2022).
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions,
+\href{https://dlmf.nist.gov/18.16.E20}{Eq.~(18.16.20)}.
+\end{thebibliography}
+\end{document}
